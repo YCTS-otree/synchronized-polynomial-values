@@ -1,0 +1,16 @@
+Interval families: 3125, strict length comparisons: 3105
+Affine Taylor identities: 882
+Doubling times, 3/2: 298 floor identities, 87 covered, 0 covered twice
+Doubling times, 7/2: 651 floor identities, 257 covered, 9 covered twice
+Unrestricted pairs: 86016 meet the band [273, 400]
+Primes 2, 3, 5: 59 joint tests in [86, 144]
+Primes 2, 3, 5: 96 joint tests in [130, 225]
+Primes 2, 3, 5: 110 joint tests in [147, 256]
+Center starts (11, 20, 32): counts [11, 19, 26], first splits [305, 13, 7]
+Center starts (16, 25, 36): counts [41, 32, 28], first splits [378, 0, 0]
+Shared prefix at N=128: omitted spacing factor 3^4
+Shared prefix at N=256: omitted spacing factor 3^8
+Shared prefix at N=512: omitted spacing factor 3^16
+Shared prefix at N=1024: omitted spacing factor 3^32
+Digit matrices of full column rank over Q: 12
+All finite checks passed.

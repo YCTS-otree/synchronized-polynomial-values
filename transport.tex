@@ -1,0 +1,1314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Small polynomial values at synchronized times for rational exponential growth}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\overline d}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\shortname}{Small polynomial values at synchronized times}
+\makeatletter
+\def\ps@working{\def\@oddhead{\small\rmfamily\shortname\hfill PREPRINT}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{working}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries PREPRINT\quad v1\hfill 30 DECEMBER 2026}
+\par\vspace{6pt}\hrule\vspace{14pt}
+{\raggedright\LARGE\bfseries Small polynomial values at synchronized times\\[3pt]
+for rational exponential growth\par}\vspace{7pt}
+{\small\itshape AI-assisted research. Internal review only.
+No external peer review or formal verification.\par}
+\vspace{11pt}
+
+\noindent\textbf{Abstract.}
+Let $p>q>1$ be coprime integers and let $X_j$ be integers within bounded
+distance of $Z(p/q)^j$, with $Z>0$ arbitrary. Sample $r$ terms at times
+$a_i n+o(n)$ for distinct positive real $a_i$. A bounded-degree polynomial
+of subexponential height over a fixed number field may be chosen after
+sampling. We bound the upper density of $n$ for which the value at some
+prescribed place is exponentially small relative to the largest Taylor
+coefficient. The bound is $\min(1,r\tau)$ with
+$\tau=\log(p/q)/\log p$. It is sharp as the exponential threshold tends
+to zero, even at times $n,2n,\ldots,2^{r-1}n$ and a single prime dividing
+$q$. In any scaling limit, outside a common family of intervals of
+controlled length in each coordinate, the exceptional tuples lie on
+countably many hyperplanes. The proof compares entire spaces of
+polynomials with small values at two nearby tuples. For simultaneous
+prime tests at one time we obtain a sharp bound depending on the root
+multiplicities. For $X_j=\lfloor Z(p/q)^j\rfloor$ we compute the
+Hausdorff dimension of the parameters $Z$ at each upper frequency.
+When positive frequencies occur, the dimension decreases linearly there
+and jumps to one at zero.
+
+\section{Sampling at prescribed times}
+
+At times $n$ and $2n$, the two terms of $X_{2n}-X_n^2$ can have the same
+exponential size. Counting exceptions among all pairs of times could
+miss every pair $(n,2n)$. We give a bound along each prescribed ray,
+allowing ties between monomial growth rates.
+
+Write $\log$ for the natural logarithm. Fix coprime integers $p>q>1$ and put
+\[
+ \lambda=p/q,\qquad \tau=\frac{\log\lambda}{\log p}.
+\]
+Our basic example is an integer sequence $X_j=Z\lambda^j+O(1)$ with
+$Z>0$. We allow a different row for each positive integer $N$. For a fixed
+$A>0$ assume
+\begin{equation}\label{eq:row}
+ \begin{gathered}
+ X_{j,N}=Z_N\lambda^j+E_{j,N}\in\Z\quad(0\le j\le AN),\qquad Z_N>0,\\
+ \max\{1,Z_N,Z_N^{-1},\max_j |E_{j,N}|\}=\exp(o(N)).
+ \end{gathered}
+\end{equation}
+Throughout a count at $N$ we use just this row and omit its second
+subscript. No algebraicity of $Z_N$ is required.
+
+Fix integers $r,D\ge1$, a number field $K$, a finite nonempty set $S$ of
+its places and $\delta>0$. Absolute values extend the usual modulus or
+$|\ell|_\ell=\ell^{-1}$, without local degree weights. Write the coefficients
+of $0\ne P\in K[z_1,\ldots,z_r]$ of total degree at most $D$ in a fixed
+rational basis of $K$. Let $H(P)$ be the maximum of their least common
+positive denominator and the absolute values of the resulting integer
+coordinates. We use the same convention for scalars. For integer times
+$m=(m_i)$ in the row put
+\[
+ X(m)=(X_{m_i})_i,\qquad
+ \T_v(P,m)=\max_\gamma |[y^\gamma]P(X(m)+y)|_v,\qquad
+ M(P,m)=\max_{\beta\in\supp P}\beta\cdot m.
+\]
+At scale $L$ with height bound $H_L\ge1$ call $m$ \emph{exceptional}
+if some such $P$ and some $v\in S$ satisfy
+\begin{equation}\label{eq:test}
+ H(P)\le H_L,\qquad |P(X(m))|_v\le e^{-\delta L}\T_v(P,m).
+\end{equation}
+The choices, including the support and place, may vary with the tuple and
+the row. Translation is invertible, so the norm is positive and every
+exact zero qualifies.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:row} and let $\log H_L=o(L)$.
+\begin{enumerate}
+\item \emph{Synchronized times.}
+Fix distinct real $a_1,\ldots,a_r\in(0,A)$ and $0\le b_n=o(n)$.
+Count $1\le n\le N$ if some tuple with $|m_i-a_i n|\le b_n$ for all $i$
+is exceptional at $L=n$. The counts $R_N$ satisfy
+\begin{equation}\label{eq:ray}
+ \limsup_{N\to\infty} R_N/N\le\min(1,r\tau).
+\end{equation}
+For every $0\le\eta<1-r\tau$ there is a $c>0$ such that, for every
+sufficiently large $N$, some interval in $[\eta N,N]$ contains at least
+$cN$ consecutive positive integers $n$ on which no such test succeeds,
+even with $b_n=cn$ and $H_n=e^{cn}$.
+\item \emph{Unrestricted times.}
+Take $A>1$ and $L=N$. Among the ordered tuples $1\le m_i\le N$,
+the exceptional counts $F_N$ satisfy
+\begin{equation}\label{eq:free}
+ \limsup_{N\to\infty} F_N/N^r\le 1-(1-\tau)^r.
+\end{equation}
+For every $0\le\eta<1-\tau$ there is a $c>0$ such that every sufficiently
+large $N$ admits $r$ intervals of positive integers in $[\eta N,N]$, each
+of size at least $cN$ and pairwise at distance at least $cN$. No tuple in
+their product is exceptional even with $H_N=e^{cN}$.
+\end{enumerate}
+Both statements also hold if we allow, in addition to \eqref{eq:test}
+and with the same height restriction, either of the following tests at
+the corresponding places.
+\begin{equation}\label{eq:ordinary}
+ |P(X(m))|_v\le e^{-\delta L}\quad(v\text{ finite}),\qquad
+ |P(X(m))|_v\le\lambda^{M(P,m)/r-\delta L}\quad(v\mid\infty).
+\end{equation}
+\end{theorem}
+
+For a single sequence \eqref{eq:ray} bounds upper natural density,
+denoted by $\dd$. At $\lambda=9/8$ the window conclusion applies to
+every list of up to $18$ distinct positive slopes. We give no effective
+window constants or starting indices. Section~\ref{sec:sharp} proves
+sharpness of both density bounds. The examples use ordinary floors and
+do not impose any recurrence on the rounding errors.
+
+\subsection*{Relation to earlier work}
+
+Odagiri \cite[Theorem 2.2 and Corollary 3.1]{O} treats
+$T_i=\lfloor\lambda^{n_i}\rfloor$ for distinct positive limiting rates
+$n_i/N$. His independence theorem over rational sequences of small
+height allows additional inverse powers with rationally independent
+limiting rates. It applies separately to the $T_i$ and to
+$T_i/\lambda^{n_i}$. His corollary gives eventual nonvanishing for
+moving rational polynomials and sublinear valuation at a fixed prime for
+integral polynomials. For $n_i=d_i m$ with fixed distinct positive integers
+$d_i$ it gives a precise real growth formula, also allowing $\lambda^m$ as
+a variable. Thus multiple rates, including integer multiples, already
+occur there. An arbitrary real multiplier in \eqref{eq:row} can change
+the finite-place conclusion substantially.
+
+Wang \cite[Theorem 1.1]{W} counts tuples avoiding exact relations at
+the last crossings of Collatz trajectories. His tests allow common
+complex parameters and sparse prime powers. His Theorem 4.1 gives
+independence almost everywhere for atomless product measures on
+surviving levels, and on distinct tuples in a suitable Cantor subset.
+For $r\ge2$ every prescribed ray has measure zero for each such product.
+His Proposition 5.1 treats prescribed times under a special starting
+condition and separation of the weights of the nonconstant monomials.
+The weights in our opening example coincide.
+
+Our use of affine maps between nearby times and of changes of basis at
+different places builds on \cite[Lemma 4.2, Proposition 4.3 and (9)]{W}.
+In particular the interval length estimate below follows the method of
+that work. Here we compare the full spaces below a local threshold.
+This yields a single exceptional set in one coordinate and a countable
+family of hyperplanes valid simultaneously for all rays.
+
+\section{The geometry of the exceptional tuples}\label{sec:geometry}
+
+For fixed test data and $\log H_N=o(N)$ let $B_N\subset[0,A]^r$ be the
+set of all exceptional $m/N$ for \eqref{eq:test} at scale $N$.
+Every sequence of nonempty $B_N$ has a Hausdorff convergent subsequence
+by compactness. The following theorem concerns \emph{each} limit.
+
+\begin{theorem}\label{thm:geometry}
+If $B_N\to B$ along a subsequence, there is a Borel set $U\subset(0,A)$
+satisfying
+\begin{equation}\label{eq:budget}
+ |U\cap(0,b)|\le \tau b\qquad(0<b\le A)
+\end{equation}
+such that, for a countable family of hyperplanes $H_k$ of the forms
+$x_i=c$ or $x_i-x_j=c$ with $i\ne j$, we have
+\begin{equation}\label{eq:geom}
+ B\cap\big((0,A)\setminus U\big)^r\ \subseteq\ \bigcup_k H_k.
+\end{equation}
+Here and below $|\cdot|$ on sets denotes Lebesgue measure.
+\end{theorem}
+
+Only countably many parameters of any curve remain in \eqref{eq:geom}
+if its coordinate functions and their pairwise differences have
+countable level sets. We first define $U$ by exact equalities between
+two corrected states. Sections~\ref{sec:spaces} and~\ref{sec:der} then
+explain why two nearby exceptional tuples force such an equality.
+
+\subsection*{The length estimate}
+
+We will also need to distinguish two possible real multipliers.
+For this purpose we keep the size of one real coordinate in the length
+estimate. Write $\Lambda=\log\lambda$, $v_\ell(\ell)=1$ and
+$v_\ell(0)=+\infty$. Fix weights $w_\ell\ge0$ on primes, zero outside
+a finite set. Let $\mathcal P$ contain the primes dividing $pq$ and
+those with positive weight, and no others. Put
+\begin{equation}\label{eq:weights}
+ \begin{aligned}
+ \rho_\ell&=(v_\ell(p)-v_\ell(q)-w_\ell)\log\ell,
+   & W&=\sum_\ell w_\ell\log\ell,\\
+ R&=\sum_\ell(\rho_\ell)_+,
+   & G&=\sum_\ell(-\rho_\ell)_+,\qquad C=R-G=\Lambda-W,
+ \end{aligned}
+\end{equation}
+where $y_+=\max(y,0)$. In particular $G\ge\log q$. For all weights
+zero, $R=\log p$ and $C=\Lambda$.
+
+\begin{lemma}\label{lem:interval}
+Fix $k\ge1$. On a sequence of scales $N\to\infty$ take $k$ intervals
+$[s_j,t_j]\subset[0,AN]$ and $k$ nonzero rationals $Y_j$, all allowed
+to vary. Choose an index $*$ with $t_*=\max_j t_j$.
+Suppose $\log^+|Y_j|=o(N)$,
+\begin{equation}\label{eq:inputs}
+ \begin{aligned}
+ |Y_j-Y_*|&\le\exp(-\Lambda t_j+o(N)),\\
+ \log|Y_j|_\ell&\le \rho_\ell z_j+o(N)\quad(\ell\in\mathcal P),
+ \qquad z_j=
+ \begin{cases}
+ s_j&\rho_\ell\ge0,\\
+ t_j&\rho_\ell<0,
+ \end{cases}
+ \end{aligned}
+\end{equation}
+and a positive integer of size $\exp(o(N))$ clears all denominators
+outside $\mathcal P$. Then
+\begin{equation}\label{eq:wbudget}
+ -\log|Y_*|+R\left|\bigcup_j[s_j,t_j]\right|\le C t_*+o(N).
+\end{equation}
+The error is uniform for fixed data and fixed error bounds in the
+hypotheses.
+\end{lemma}
+
+\begin{proof}
+Suppose the conclusion fails by a fixed positive multiple of $N$
+along a subsequence. Fix the endpoint orders and the maximizing index
+on a further subsequence. By diagonal extraction ensure that every
+fixed rational linear relation among the $Y_j$ holds eventually or
+fails eventually. Regard the sequences modulo eventual equality as
+vectors over $\Q$, of joint rank $d$. Take a basis $I$ greedily in
+order of increasing $s_j$ and a basis $J$ in order of decreasing $t_j$,
+starting with the maximizing index $*$.
+
+Use the $Y_j$ for $j\in I$ as coordinates. At $\ell\in\mathcal P$
+take as forms the basis $I$ if $\rho_\ell\ge0$, and $J$ otherwise.
+At infinity use $Y_*$ and $Y_j-Y_*$ for $j\in J\setminus\{*\}$.
+These are fixed independent rational forms at each place.
+Apply the common denominator multiplier from the hypothesis. The
+resulting vector is integral outside $\mathcal P$ and has projective
+height at most $\exp(O(N))$ by \eqref{eq:inputs} and the real size
+bound. The log of the product of the form values in the corresponding
+absolute values is at most
+\[
+ \log|Y_*|+R\sum_{j\in I}s_j-G\sum_{j\in J}t_j
+               -\Lambda\sum_{j\in J\setminus\{*\}}t_j+o(N).
+\]
+This cannot be below $-\epsilon N$ infinitely often for any fixed
+$\epsilon>0$. Otherwise the product would be at most a fixed negative
+power of the projective height and the Subspace Theorem
+for rational points integral outside $\mathcal P$ \cite[Theorem 2.3$'$]{B} would give a fixed rational relation on an
+infinite subsequence, contrary to stabilization and independence.
+For $d=1$ use the product formula. Thus
+\[
+ -\log|Y_*|+R\left(\sum_{j\in J}t_j-\sum_{j\in I}s_j\right)
+          +W\sum_{j\in J}t_j\le\Lambda t_*+o(N).
+\]
+The difference of sums is the integral on $[0,AN]$ of
+\[
+ \operatorname{rank}\{Y_j:s_j\le x\}
+ +\operatorname{rank}\{Y_j:t_j\ge x\}-d,
+\]
+by the greedy choices. This is the dimension of the intersection of
+the two spans since together they span everything. On the union of
+intervals they share a nonzero vector. Using $\sum_{j\in J}t_j\ge t_*$
+gives \eqref{eq:wbudget}, a contradiction. The argument works for any
+sequence of violations, proving uniformity.
+\end{proof}
+
+Suppose now that for integer endpoints in a row there are rational
+corrections $c_j,d_j$ of height $\exp(o(N))$ with
+\begin{equation}\label{eq:prop}
+ Q_j=\lambda^{-s_j}(X_{s_j}+c_j)=\lambda^{-t_j}(X_{t_j}+d_j).
+\end{equation}
+Assume $s_j\ge\eta N$ for a fixed $\eta>0$. If
+$v_\ell(X_{s_j}+c_j)\ge w_\ell s_j-o(N)$ and
+$v_\ell(X_{t_j}+d_j)\ge w_\ell t_j-o(N)$ for each positive weight,
+Lemma~\ref{lem:interval} applies to $Y_j=Q_j$. Indeed
+$|Q_j-Z_N|\le\exp(-\Lambda t_j+o(N))$, so $\log|Q_j|=o(N)$.
+The finite-place bounds follow at the indicated endpoints, using
+integrality and small denominators at primes with weight zero.
+The correction denominators clear all other primes. In particular,
+without any local conditions the union length is at most
+$\tau t_*+o(N)$.
+
+\subsection*{A common set of intervals}
+
+Fix one nonprincipal ultrafilter $\U$ on the subsequence giving $B$.
+A condition holds along $\U$ if its index set belongs to $\U$.
+Finitely many such conditions hold simultaneously along $\U$.
+We write $o_\U(N)$ when division by $N$ gives limit zero along $\U$.
+Let $K^*$ be the field of $K$-valued sequences modulo equality along
+$\U$, and put
+\[
+ F=\{a\in K^*:\log H(a)=o_\U(N)\}.
+\]
+A bounded number of field operations increases logarithmic height by
+at most a constant times one plus the sum of the input logarithmic
+heights. This follows from the rational multiplication table and the
+adjugate formula for inversion. Thus $F$ is a field. At every fixed place
+a nonzero $a\in F$ satisfies $\log|a|_v=o_\U(N)$ by applying the height
+bound to $a$ and $a^{-1}$.
+
+Let $U$ be the union of all nondegenerate closed intervals in $(0,A)$
+with endpoints $u<v$ for which \eqref{eq:prop} holds along $\U$ with
+$s=uN+o_\U(N)$, $t=vN+o_\U(N)$ and rational corrections of height
+$\exp(o_\U(N))$. For any finite family we can impose the
+equalities and successively smaller tolerances on a common ordinary
+subsequence. Divide the unweighted length estimate after
+Lemma~\ref{lem:interval} by $N$ and let $N\to\infty$. The finite union
+then has length at most $\tau$ times the largest right endpoint.
+
+Intervals may be shortened at either end. Indeed for $s\le k\le t$
+the correction
+\begin{equation}\label{eq:inner}
+ c_k=\lambda^{k-s}(X_s+c)-X_k
+     =\lambda^{k-t}(X_t+d)-X_k
+\end{equation}
+has real size at most $\exp(o_\U(N))$ by the second expression and
+\eqref{eq:row}. Its denominator divides both
+$\operatorname{den}(c)q^{k-s}$ and $\operatorname{den}(d)p^{t-k}$,
+hence divides $\operatorname{den}(c)\operatorname{den}(d)$.
+The union of the interval interiors is open. The remaining points of
+$U$ are endpoints of components of this open union and are at most countable.
+After truncation at $b$, approximate this open union from within by
+finite subunions to get \eqref{eq:budget}.
+
+Conversely, at a time $k=xN+o_\U(N)$ strictly inside such an interval
+$[u,v]$, \eqref{eq:inner} gives
+\[
+ |X_k+c_k|_\ell\le
+ \begin{cases}
+ |p|_\ell^{(x-u)N}\exp(o_\U(N))&\ell\mid p,\\
+ |q|_\ell^{(v-x)N}\exp(o_\U(N))&\ell\mid q .
+ \end{cases}
+\]
+This yields a linear test with some positive exponential rate and
+subexponential height. The place need not belong to $S$, and the rate and height allowance
+need not match those used to define $B$.
+
+\section{Comparing spaces of small values}\label{sec:spaces}
+
+For $x\in B\cap(0,A)^r$ put $s_i=\lfloor x_iN\rfloor$ and $Y_x=X(s)$.
+To move between two tuples of times use
+\begin{equation}\label{eq:map}
+ X_{s'_i}=D_i X_{s_i}+C_i,\qquad D_i=\lambda^{s'_i-s_i},
+ \qquad C_i=E_{s'_i,N}-D_i E_{s_i,N}.
+\end{equation}
+The intercept is rational, with denominator at most $p^{|s'_i-s_i|}$.
+The displayed formula for $C_i$ bounds its real size, so
+$\log H(C_i)=O(|s'_i-s_i|)+o(N)$.
+
+By Hausdorff convergence a sequence of witnesses for $x$ has
+$m_i=s_i+o(N)$. Pull the polynomials back by \eqref{eq:map} from
+$m$ to $s$. This preserves the evaluation and subexponential height.
+Each Taylor coefficient is multiplied by $\prod_i D_i^{\gamma_i}$,
+whose log absolute value is $o(N)$ at every fixed place.
+Fix the witnessing place $v$ along $\U$. The resulting polynomial
+$P\in F[z]_{\le D}$ is nonzero. The log Taylor norm divided by $N$
+is bounded above by \eqref{eq:row} and bounded below by a coefficient
+of highest total degree, unchanged by translation. Taking its limit
+along $\U$ and using the positive gap in \eqref{eq:test}, choose
+$h\in\Q$ and $\epsilon>0$ such that along $\U$
+\begin{equation}\label{eq:gap}
+ |P(Y_x)|_v\le e^{(h-\epsilon)N},\qquad
+ \max_\gamma |[y^\gamma]P(Y_x+y)|_v\ge e^{(h+\epsilon)N}.
+\end{equation}
+The first value may be zero.
+
+Use all polynomials strictly below this threshold. Define
+\[
+ W_x=\{R\in F[z]_{\le D}:\ |R(Y_x)|_v\le e^{(h-\epsilon_R)N}
+          \text{ along }\U\text{ for some }\epsilon_R>0\}.
+\]
+This is an $F$-space since every fixed nonzero scalar in $F$ has
+subexponential local size. Some partial derivative $\partial_i$ fails to
+preserve $W_x$. Otherwise all iterated derivatives of $P\in W_x$ belong
+to it, contradicting \eqref{eq:gap} after division by fixed factorials.
+
+In a fixed order of the monomials use the reduced row echelon basis of
+$W_x$, with pivot set $\Pi_x$. The next observation permits displacements
+of a small \emph{fixed} fraction of $N$.
+
+\begin{lemma}\label{lem:gap}
+For every $\epsilon_0>0$ there is $\xi>0$ such that along $\U$ no
+nonzero $R\in K[z]_{\le D}$ has all pivot coefficients zero and
+\[
+ H(R)\le e^{\xi N},\qquad |R(Y_x)|_v\le e^{(h-\epsilon_0)N}.
+\]
+\end{lemma}
+\begin{proof}
+Otherwise for every $k\ge1$ witnesses with $\xi=1/k$ exist along $\U$.
+At each $N$ choose a witness for the largest feasible $k\le N$, using
+zero if none exists. This $k$ tends to infinity along $\U$, producing
+a nonzero element of $W_x$ with zero pivot coefficients.
+\end{proof}
+
+Give each $x$ a label $(v,h,\Pi_x,k)$ with $k$ a positive integer large
+enough that every basis row has value bounded by $e^{(h-1/k)N}$ along
+$\U$. There are countably many labels. No measurability of the classes
+is needed.
+
+\begin{lemma}\label{lem:near}
+For each $x$ and every sufficiently close $x'$ with the same label, let
+$f_i(z)=D_i z_i+C_i$ as in \eqref{eq:map}, using $s'_i=\lfloor x'_iN\rfloor$.
+Then, after extension of scalars to $K^*$,
+\[
+ f^*W_{x'}=W_x,\qquad f^*R=R\circ f .
+\]
+\end{lemma}
+\begin{proof}
+Pull back each basis row at $x'$ and clear its pivot coefficients with
+the basis rows at $x$. Put $d=\|x'-x\|_\infty$. By \eqref{eq:map} the
+log heights of the resulting rows and elimination multipliers are at
+most $C_0 dN+o_\U(N)$. Indeed the number of operations is bounded
+and the two original bases have log height $o_\U(N)$. Evaluating a
+pulled-back row at $Y_x$ gives the original value at $Y_{x'}$.
+The eliminated row therefore has absolute value at most
+$\exp((h-1/k+C_1d)N+o_\U(N))$ there. The constants $C_0,C_1$ depend
+only on the fixed data, while the little-oh terms may depend on both
+points.
+
+First take $\epsilon_0=1/(2k)$ in Lemma~\ref{lem:gap} at $x$. Then
+take $d$ small enough that $C_0 d<\xi/2$ and $C_1 d<1/(4k)$.
+Every remainder vanishes along $\U$, proving inclusion. The affine map
+is invertible and the two pivot sets coincide, giving equality.
+\end{proof}
+
+\section{Derivations and the exceptional hyperplanes}\label{sec:der}
+
+We isolate an algebraic fact. Individual transcendence and pairwise
+ratios suffice, so the argument permits resonances such as $D_2=D_1^2$.
+
+\begin{lemma}\label{lem:der}
+Let $F$ have characteristic zero and let $W,W'\subset F[z]_{\le D}$ be
+linear subspaces. In an extension field suppose $f_i(z)=D_i z_i+C_i$,
+$D_i\ne0$, and $f^*W'=W$ after extension of scalars. Assume $D_i$ and
+$D_i/D_j$ for $i\ne j$ are all transcendental over $F$.
+For each $i$ with $\partial_i W\not\subset W$ there exist $c_i,c_i'\in F$
+such that
+\begin{equation}\label{eq:correction}
+ C_i=D_i c_i-c_i'.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work over $E=F(D_1,\ldots,D_r,C_1,\ldots,C_r)$. Equality of the two
+spans descends to $E$ by comparing ranks of basis matrices and their
+stacked matrix. Use subscripts $E$ for extended spaces.
+
+Choose an $F$-derivation $\partial$ of $E$ such that
+$m_i=\partial D_i/D_i$ are nonzero and pairwise distinct. Indeed, for
+each listed transcendental element $u$ one can complete it to a
+transcendence basis and differentiate with respect to $u$. This
+derivation extends over the finite separable extension, setting
+$\partial\alpha=-(\partial g)(\alpha)/g'(\alpha)$ for a minimal
+polynomial $g$ at each adjunction, where $\partial g$ acts on the
+coefficients. The formula respects the defining relation and the
+quotient rule gives the extension to fractions. Thus $\partial u=0$
+cuts out a proper subspace of the $E$-space of derivations. Avoid their
+finite union. For $u=D_i/D_j$ the excluded equality is $m_i=m_j$.
+
+Set $h_i=\partial C_i/D_i$. For $P'\in W'$ the coefficientwise
+derivative of $R=P'\circ f$ lies in $W_E$ because $W$ has a basis
+over $F$. The chain rule gives
+\[
+ \partial R=\mathcal A R,\qquad
+ \mathcal A=\sum_i(m_i z_i+h_i)\partial_i.
+\]
+The $R$ span $W_E$ and $\mathcal A$ is $E$-linear, hence preserves
+$W_E$. We needed the coefficient derivation only on these generators.
+
+Consider all $(a,b)\in E^{2r}$ for which
+$\mathcal B=\sum_i(a_i z_i+b_i)\partial_i$ preserves $W_E$.
+They solve homogeneous linear equations over $F$, obtained by testing
+on a basis. The commutator also preserves $W_E$ and equals
+\[
+ [\mathcal A,\mathcal B]=\sum_i(a_i h_i-m_i b_i)\partial_i.
+\]
+Consequently the space of pure translations $b$ allowed when $a=0$
+is invariant under $\operatorname{diag}(m_i)$. By interpolation in
+the distinct $m_i$, it is invariant under each coordinate projection.
+If $\partial_i W\not\subset W$, this remains so over $E$, hence the
+$i$th component of every allowed translation is zero.
+
+The commutator now gives $a_i h_i=m_i b_i$ for every solution.
+Since $(m,h)$ is a solution with $m_i\ne0$, some solution over $F$
+has $a_i\ne0$. Thus $c_i=h_i/m_i=b_i/a_i\in F$.
+Pushing $\mathcal A$ forward by $f$ gives the operator
+\[
+ \sum_i(m_i z_i+D_i h_i-m_i C_i)\partial_i
+\]
+preserving $W'_E$. The same partial derivative fails to preserve
+$W'_E$ since $\partial_i(P'\circ f)=D_i(\partial_iP')\circ f$.
+Repeating the translation argument yields
+$c_i'=(D_i h_i-m_i C_i)/m_i\in F$, proving \eqref{eq:correction}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:geometry}]
+The set $U$ already satisfies \eqref{eq:budget}. Fix $x$ in the
+left side of \eqref{eq:geom}. For a sufficiently close $x'$ of the same
+label, put $\theta_i=x_i'-x_i$. Suppose all $\theta_i$ are nonzero and
+pairwise distinct. Then $D_i,D_i/D_j$ have nonzero limiting log modulus
+divided by $N$ at any archimedean place, namely $\theta_i\log\lambda$
+and $(\theta_i-\theta_j)\log\lambda$. Each is transcendental over $F$.
+In a polynomial relation the powers have distinct exponential rates
+and nonzero coefficients in $F$ have rate zero, so the largest term
+cannot cancel. This works for displacements of either sign.
+
+By Lemmas~\ref{lem:near} and~\ref{lem:der}, some $i$ satisfies
+\eqref{eq:correction}. Since $C_i,D_i$ have rational representatives,
+applying $[K:\Q]^{-1}\operatorname{Tr}_{K/\Q}$ termwise replaces
+$c_i,c_i'$ by rational corrections of subexponential height. Thus
+\[
+ \lambda^{-s_i}(X_{s_i}+c_i)=
+ \lambda^{-s'_i}(X_{s'_i}+c_i')
+\]
+along the same $\U$. After ordering the endpoints this gives a
+nondegenerate interval in $U$ containing $x_i$, a contradiction.
+
+Hence locally every point of this class lies on one of the finitely many
+hyperplanes $x'_i=x_i$ or $x'_i-x'_j=x_i-x_j$. Within each class take a
+countable subcover of these neighborhoods on the left side of
+\eqref{eq:geom}, using second countability. The union over labels is
+still countable.
+\end{proof}
+
+\newpage
+\section{Densities and intervals}\label{sec:density}
+
+\begin{lemma}\label{lem:arch}
+Suppose $L$ is comparable to $N$, $\log H(P)=o(L)$ and the $m_i/L$
+are bounded above, bounded away from zero and separated from each other
+by a fixed positive distance. Then
+\[
+ \log\T_v(P,m)=o(L)\quad(v\text{ finite}),\qquad
+ \log_\lambda\T_v(P,m)\ge M(P,m)/r-o(L)\quad(v\mid\infty).
+\]
+The finite-place conclusion needs no separation.
+\end{lemma}
+
+\begin{proof}
+At a finite place integral translation and its inverse do not increase
+the coefficient sup norm, giving equality with the original norm.
+The height estimate gives the claim.
+
+At infinity, on any putative counterexample subsequence pass to fixed
+support and $m_i/L\to\theta_i$ with distinct $\theta_i>0$. Let
+$\omega=\max_{\beta\in\supp P}\theta\cdot\beta$ and let $P_\omega$ be the
+part of weight $\omega$. Then $M(P,m)=\omega L+o(L)$. Constants follow
+from the height bound, so take $\omega>0$. Put
+$b_i=X_{m_i}\lambda^{-\theta_i L}$. By \eqref{eq:row},
+$\log|b_i|=o(L)$. The largest coefficient modulus of
+$G(y)=P_\omega((b_i y_i)_i)$ is at least $\exp(-o(L))$.
+
+Consider the fixed linear map
+\[
+ G\longmapsto G\left(\left(\sum_{j=1}^r t_j^{\theta_i}\right)_{i=1}^r\right)
+ \qquad(t_j>0),
+\]
+combining identical real exponent vectors. The inner map has invertible
+Jacobian at $t_j=2^j$, a Vandermonde matrix in $2^{\theta_i}$ after
+scaling rows and columns. Its image contains an open set. The linear
+map on coefficients is therefore injective, also over $\mathbb C$.
+A fixed left inverse is bounded, so some output coefficient has modulus
+at least $\exp(-o(L))$. The total exponent is $\omega$, hence one $t_j$
+has exponent $u\ge\omega/r$ there.
+
+Expand about the summand $(t_j^{\theta_i})_i$. With $\vec 1=(1,\ldots,1)$
+the expansion is
+\[
+ \sum_\gamma t_j^{\omega-\theta\cdot\gamma}
+ [y^\gamma]G(\vec 1+y)
+ \prod_i\left(\sum_{k\ne j}t_k^{\theta_i}\right)^{\gamma_i}.
+\]
+Thus some $\gamma$ with $\omega-\theta\cdot\gamma=u$ has
+$|[y^\gamma]G(\vec 1+y)|\ge\exp(-o(L))$. On returning to $P_\omega$
+the corresponding Taylor coefficient at $X(m)$ gains the factor
+$\lambda^{uL}b^{-\gamma}$. Every lower weight contributes at most
+$\lambda^{(u-\kappa)L}\exp(o(L))$ to that coefficient for some fixed
+$\kappa>0$ by finiteness of the support. This proves the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First take \eqref{eq:test}. Fix $0<\eta<1$ and count only
+$\eta N\le n\le N$. Use at scale $N$ the height bound
+$\max_{\eta N\le n\le N}H_n=\exp(o(N))$ and loss $\eta\delta$.
+Along any subsequence pass to a Hausdorff limit as in
+Theorem~\ref{thm:geometry}, ignoring empty sets. All limit points of
+the counted $n/N$ belong to the compact set
+\[
+ C_a=\{t\in[\eta,1]:ta\in B\}
+\]
+since $b_n/N$ tends uniformly to zero there. Each hyperplane in
+\eqref{eq:geom} meets this ray at most once. Consequently
+\[
+ |C_a|\le\sum_i a_i^{-1}|U\cap(0,a_i]|\le r\tau.
+\]
+The intervals $[n/N,(n+1)/N]$ of all counted integers eventually lie in
+any neighborhood of $C_a$. Taking shrinking closed neighborhoods bounds
+their limiting upper total length by $|C_a|$. Let $\eta\downarrow0$ to
+obtain \eqref{eq:ray}.
+
+For unrestricted times use the grid cubes of side $1/N$ with the same
+neighborhood argument. Hyperplanes and the boundary have measure zero,
+so
+\[
+ |B\cap[0,1]^r|\le1-(1-|U\cap(0,1)|)^r\le1-(1-\tau)^r.
+\]
+This uses one common $U$ and requires no independence of the arithmetic
+events. For \eqref{eq:ordinary}, Lemma~\ref{lem:arch} gives a relative
+test with a smaller fixed loss on separated tuples away from zero.
+In the unrestricted count first remove strips of arbitrarily small
+width around zero coordinates and the diagonals, then let the widths
+tend to zero.
+
+For the interval assertions suppose there are failures at
+$c_j\downarrow0$ and $N_j\to\infty$. The bounds $e^{c_jN_j}$ are
+subexponential along these rows and the allowed shifts are $o(N_j)$.
+In the synchronized case choose $\eta<\eta'<1-r\tau$ and work on
+$[\eta',1]$. The compact set $C_a$ has measure at most $r\tau$, so
+its complement there contains a closed interval of positive length.
+For all large $j$ that interval contains no counted grid point, a
+contradiction. In the unrestricted case take $\eta<\eta'<1-\tau$.
+The set $((\eta',1)\setminus U)^r$ has positive measure, so it contains
+a point outside $B$ with distinct coordinates. A small closed rectangle
+around it avoids $B$ and has positively separated projections of
+positive length. Again all large $j$ give a contradiction.
+For the additional tests we can use the same argument with smaller
+fixed loss since the selected intervals or rectangle stay away from
+zero and the diagonals in the sampled coordinates.
+\end{proof}
+
+\section{Sharpness at prescribed times}\label{sec:sharp}
+
+In this section $X_j=\lfloor Z\lambda^j\rfloor$ and $K=\Q$ with its usual
+basis. We use only the coordinate polynomials, of Taylor norm one at
+finite places.
+
+\begin{theorem}\label{thm:sharp}
+Fix a prime $\ell\mid q$ and define
+\[
+ E_\delta(Z)=\{n\ge1:\ |X_{2^i n}|_\ell\le e^{-\delta n}
+                   \text{ for some }0\le i<r\}.
+\]
+On a dense $G_\delta$ subset of $(0,\infty)$ one has
+\begin{equation}\label{eq:sharp}
+ \lim_{\delta\downarrow0}\dd(E_\delta(Z))=\min(1,r\tau).
+\end{equation}
+If $r\tau>1$, one can fix $\delta>0$ depending only on $p,q,r,\ell$
+so that each such $Z$ has intervals of integers $[L_s,N_s]\subset
+E_\delta(Z)$ with $L_s\to\infty$ and $L_s/N_s\to0$.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\sigma<\tau$ and $h>0$. For a finite run of consecutive integers
+$j$ use
+\[
+ v_j=e^{jh},\quad u_j=v_j-\sigma(v_j-v_{j-1})=v_je^{-w},\quad
+ w=-\log(1-\sigma(1-e^{-h})).
+\]
+Then $v_{j-1}<u_j<v_j$. Let $s_j=\lfloor u_jN\rfloor$,
+$t_j=\lfloor v_jN\rfloor$. For a positive integer $k_j$ put
+$g_j=q^{t_j}/p^{s_j}$ and
+$I_j=(k_jg_j,k_jg_j+\lambda^{-t_j}/4)$. If $Z\in I_j$ then
+\begin{equation}\label{eq:floor}
+ X_m=k_jp^{m-s_j}q^{t_j-m}\qquad(s_j\le m\le t_j),
+\end{equation}
+since the error added to the displayed integer lies between zero and
+$1/4$.
+
+For all sufficiently large $N$ we can nest the $I_j$ in increasing
+order of $j$ inside any given open interval of positive reals. Indeed
+\[
+ \log(g_j\lambda^{t_{j-1}})
+   =-(\tau-\sigma)(v_j-v_{j-1})N\log p+O(1).
+\]
+Both the grid spacing and the next interval length are therefore
+$o(\lambda^{-t_{j-1}})$. For the first interval the same comparison
+gives $g_j\to0$ without imposing any previous condition.
+
+Take an integer $K_0\ge1$ and choose
+\[
+ h=\frac{r\log2}{K_0r+1},\qquad 0<\zeta<w.
+\]
+The intervals for $n/N$ that we use are
+\begin{equation}\label{eq:logintervals}
+ [2^{-i}v_j e^{-w},\,2^{-i}v_j e^{-\zeta}]
+ =[e^{kh/r-w},\,e^{kh/r-\zeta}],\qquad k=rj-(K_0r+1)i .
+\end{equation}
+Each $k\in\Z$ determines a unique pair $j\in\Z$, $0\le i<r$, by reduction
+modulo $r$. On this interval $m=2^i n$ satisfies $s_j\le m\le t_j$ and
+$t_j-m\ge(e^\zeta-1)n-1$. Hence \eqref{eq:floor} gives $n\in E_\delta(Z)$
+for large $n$ with
+\begin{equation}\label{eq:loss}
+ \delta=\tfrac12(e^\zeta-1)v_\ell(q)\log\ell.
+\end{equation}
+
+For each integer $b\ge2$ retain only the finitely many intervals meeting
+$[1/b,1]$, filling gaps in the corresponding list of $j$ before nesting.
+For every $N_0$ the union of all final nested open intervals for
+$N\ge N_0$ is open and dense. Intersect over $N_0,b$ and the countably
+many parameter choices below. The Baire theorem gives one dense
+$G_\delta$ on which each finite construction works for arbitrarily large
+$N$. Dividing the integer count by $N$ on this subsequence gives at least
+the length covered in $[1/b,1]$ in the limit.
+
+If $r\tau\le1$, strict convexity of the exponential gives
+$w<\sigma h<h/r$. The intervals in \eqref{eq:logintervals} are disjoint
+and exactly those with $k\le0$ lie in $(0,1]$. Letting $b\to\infty$ and
+summing gives
+\[
+ \dd(E_\delta(Z))\ge\frac{e^{-\zeta}-e^{-w}}{1-e^{-h/r}}.
+\]
+Along a sequence $\sigma\uparrow\tau$, $K_0\to\infty$, $\zeta=o(h)$,
+the right side tends to $r\tau$ and \eqref{eq:loss} tends to zero.
+Monotonicity and Theorem~\ref{thm:main} give \eqref{eq:sharp}.
+
+If $r\tau>1$, fix $1/r<\sigma<\tau$. Since $w/h\to\sigma$, take $K_0$
+large and fix $0<\zeta<w-h/r$. The intervals overlap in logarithmic
+coordinates and cover $(0,\infty)$. Let $b\to\infty$ and take increasing
+$N\ge b^2$ in the construction. Every integer from $\lceil N/b\rceil$
+through $N$ lies in $E_\delta(Z)$ for the same \eqref{eq:loss}.
+\end{proof}
+
+Thus for $9/8$ the general guarantee of a positive proportional window
+can fail already with $19$ prescribed slopes. The dense $G_\delta$
+assertion is topological and makes no claim of full measure.
+
+\begin{proposition}\label{prop:free}
+With a choice between a fixed prime $\ell_p\mid p$ and a fixed prime
+$\ell_q\mid q$, equality in \eqref{eq:free} is possible at a fixed
+$\delta>0$, using just the coordinate tests.
+\end{proposition}
+\begin{proof}
+Take $s=\lceil(1-\tau)N+\sqrt N\rceil$, $t=N$. The grid spacing
+$q^N/p^s$ tends to zero. As above, a dense $G_\delta$ of $Z$ realize
+\eqref{eq:floor} for these endpoints for infinitely many $N$.
+Writing $a=v_{\ell_p}(p)\log\ell_p$ and $b=v_{\ell_q}(q)\log\ell_q$,
+each $s\le m\le N$ has
+\[
+ \max_{\ell\in\{\ell_p,\ell_q\}}(-\log|X_m|_\ell)
+ \ge\max(a(m-s),b(N-m))\ge\tfrac12\min(a,b)(N-s).
+\]
+Fix $0<\delta<\tau\min(a,b)/2$. Every tuple meeting the interval in
+at least one coordinate qualifies for large such $N$, giving limiting
+lower bound $1-(1-\tau)^r$ on this subsequence.
+\end{proof}
+
+\section{Simultaneous tests at several primes}\label{sec:primes}
+
+\subsection{A sharp bound for each sequence}
+
+For one time we can impose smallness at every prime in a prescribed
+set and keep track of the loss at each prime. The coefficient field can
+now vary. Write $h(\alpha)$ for the absolute logarithmic Weil height,
+with $h(0)=0$. For a nonzero algebraic number of degree $d$ whose
+primitive minimal polynomial has leading coefficient $a>0$, we use
+\[
+ d h(\alpha)=\log a+\sum_\sigma\log^+|\sigma\alpha|
+\]
+over the $d$ complex embeddings of $\Q(\alpha)$.
+
+\begin{theorem}\label{thm:primes}
+Assume \eqref{eq:row} with $A>1$. Fix a finite nonempty set of primes
+$\mathcal S$, embeddings $\overline{\Q}\hookrightarrow\overline{\Q}_\ell$
+for $\ell\in\mathcal S$, integers $1\le e_\ell\le D_\ell$, positive
+$\delta_\ell$, an integer $d_0\ge1$ and $0\le h_n=o(n)$.
+Count $1\le n\le N$ if for each $\ell\in\mathcal S$ some nonzero
+$P_{\ell,n}\in\overline{\Q}[z]$ satisfies
+\begin{equation}\label{eq:primes}
+ \deg P_{\ell,n}\le D_\ell,\qquad
+ v_\ell(P_{\ell,n}(X_n))\ge\delta_\ell n.
+\end{equation}
+Require each root to have multiplicity at most $e_\ell$ and each
+coefficient to have degree at most $d_0$ and height $h\le h_n$.
+No common field or polynomial is required across primes or times.
+
+For $w_\ell=\delta_\ell/e_\ell$ on $\mathcal S$ and zero elsewhere, use
+$W,R,G,C$ from \eqref{eq:weights}. In particular $W>0$ and
+$R=\sum_\ell(v_\ell(p)-w_\ell)_+\log\ell$. The counts $J_N$ satisfy
+\begin{equation}\label{eq:exact}
+ \limsup_{N\to\infty}\frac{J_N}{N}
+ \le\frac{C_+}{R},
+\end{equation}
+interpreted as zero if $R=0$. Equality is attainable with
+$X_n=\lfloor Z\lambda^n\rfloor$ for transcendental $Z>0$.
+
+Select one witnessing polynomial for each prime at each counted time.
+For fixed $0<\eta<1$, the number of counted times in $[\eta N,N]$ at
+which the selected polynomials have no common rational root is
+\begin{equation}\label{eq:local}
+ O\left(1+\max_{\eta N\le n\le N}h_n\right).
+\end{equation}
+For a single sequence and bounded heights this gives $O(\log(2N))$
+such times up to $N$.
+\end{theorem}
+
+For instance, impose $v_\ell(X_n+c)\ge\Delta n\,v_\ell(p)$ at all
+$\ell\mid p$, with a common rational $c$ of subexponential height and
+$0<\Delta<1$. The sharp bound is $(\tau-\Delta)_+/(1-\Delta)$.
+Indeed \eqref{eq:exact} allows separate corrections and the lower
+bound below takes $c=0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:primes}]
+Fix $\eta$ and restrict to $[\eta N,N]$. Write
+$H=1+\max_{\eta N\le n\le N}h_n=o(N)$.
+
+\emph{Selection of roots.}
+The degrees of the splitting fields needed for any two tests, including
+their coefficients and conjugates, are bounded in terms of the fixed
+data. The coefficients have all conjugate moduli and integer denominators
+bounded by $e^{O(H)}$, since $a\alpha$ is an algebraic integer in the
+height formula. The roots satisfy the same bounds. Indeed, after
+clearing denominators, multiplying a root by the leading coefficient
+makes it integral, and the integer norm of that coefficient clears the
+remaining denominator. The elementary root bound at each embedding
+applies since the norm also bounds the leading coefficient away from
+zero by $e^{-O(H)}$. The same norm argument after clearing denominators
+shows that nonzero coefficients and nonzero differences of roots have
+all conjugate moduli at least $e^{-O(H)}$ and each prescribed valuation
+bounded in absolute value by $O(H)$.
+
+Thus at most one distinct root can have $v_\ell(X_n-\alpha)$ larger
+than a sufficiently large constant times $H$. Factorization in
+\eqref{eq:primes} forces such a root to exist for large $N$, since the
+leading coefficient contributes $O(H)$. The multiplicity bound gives
+\begin{equation}\label{eq:root}
+ v_\ell(X_n-\alpha_{\ell,n})\ge w_\ell n-O(H).
+\end{equation}
+This includes an exact root. Nonzero constants cannot qualify for
+large $N$.
+
+\emph{Nearby times.}
+For two counted times $s<t$ set $d=t-s$ and consider
+\[
+ \Delta_\ell=X_t-\alpha_{\ell,t}-\lambda^d(X_s-\alpha_{\ell,s}).
+\]
+The rational number $X_t-\lambda^d X_s=E_{t,N}-\lambda^d E_{s,N}$ has
+denominator dividing $q^d$ and modulus bounded by
+$\exp(O(d)+o(N))$. The conjugate moduli and integer denominator of $\Delta_\ell$
+are therefore bounded by $\exp(O(d+H)+o(N))$. For $\Delta_\ell\ne0$ the norm
+would give $v_\ell(\Delta_\ell)\le O(d+H)+o(N)$, whereas \eqref{eq:root} gives
+\[
+ v_\ell(\Delta_\ell)\ge w_\ell\eta N-|v_\ell(\lambda)|d-O(H).
+\]
+Choose a sufficiently small fixed $\kappa>0$. For large $N$ and
+$d\le\kappa N$ we have $\Delta_\ell=0$ as an algebraic identity for every
+$\ell\in\mathcal S$.
+
+If a selected root at $s$ is irrational, subtract a conjugate identity
+moving it. If two selected roots there differ, subtract the corresponding
+identities for their primes. In either case a nonzero root difference
+at $t$ equals $\lambda^d$ times a nonzero root difference at $s$.
+The archimedean bounds force $d=O(H)$. Thus whenever
+\[
+ c_*H<t-s\le\kappa N
+\]
+for sufficiently large fixed $c_*$, at each endpoint the selected roots
+are a single rational number, say $\alpha_s$ and $\alpha_t$, respectively.
+Their negatives give the corrections in \eqref{eq:prop}.
+
+Partition $[\eta N,N]$ into a bounded number of cells of width at most
+$\kappa N$. In a cell whose counted times span more than $2c_*H$, every
+counted time can be paired with one of the two extremes as above.
+All remaining cells together contribute $O(H)$ times. This proves
+\eqref{eq:local}. For a fixed sequence sum over dyadic intervals to get
+the logarithmic estimate.
+
+\emph{Density.}
+Keep the extreme counted times $s_j,t_j$ in each cell of span greater
+than $2c_*H$. They satisfy \eqref{eq:prop} and \eqref{eq:root}
+gives the weighted endpoint conditions. Their intervals have disjoint
+interiors. Together they cover all but $o(N)$ counted times in this
+range, and their number is bounded. If they are nonempty, then
+\[
+ R\sum_j(t_j-s_j)\le C\max_j t_j+o(N)
+\]
+by Lemma~\ref{lem:interval}. For $C<0$ this is impossible since
+$\max_j t_j\ge\eta N$. This includes $R=0$. Otherwise $R=C+G>0$.
+Counting integer points and letting $\eta\downarrow0$ proves
+\eqref{eq:exact}.
+
+\emph{Equality.}
+Suppose $C>0$. For any positive integers $s\le t$ define a rational
+grid spacing $g(s,t)>0$ at all primes by
+\begin{equation}\label{eq:spacing}
+ v_\ell(g(s,t))=
+ \begin{cases}
+ -\lfloor d_\ell s\rfloor & d_\ell\ge0,\\
+ \lceil-d_\ell t\rceil & d_\ell<0,
+ \end{cases}
+ \qquad d_\ell=v_\ell(p)-v_\ell(q)-w_\ell.
+\end{equation}
+Only finitely many factors are nontrivial, and
+$-\log g(s,t)=Rs-Gt+O(1)$. Every positive integer $k$ gives a block
+\begin{equation}\label{eq:block}
+ 0\le Z-k g(s,t)\le\tfrac14 e^{-\Lambda t}
+ \quad\Longrightarrow\quad
+ \lfloor Z\lambda^n\rfloor=k g(s,t)\lambda^n\qquad(s\le n\le t).
+\end{equation}
+Indeed the number on the right has valuation at least $w_\ell n$ at
+every prime, hence is an integer, and the rounding error is at most
+$1/4$. The polynomials $z^{e_\ell}$ qualify simultaneously.
+Take $t=N$ and $s=\lceil(G/R)N+\sqrt N\rceil$. The spacing tends to
+zero, so the open dense construction of Section~\ref{sec:sharp} gives
+a transcendental $Z>0$ realizing these blocks infinitely often.
+Their relative lengths tend to $1-G/R=C/R$. When $C\le0$ equality
+already holds for every $Z>0$.
+\end{proof}
+
+\subsection{The dimension of the frequency levels}\label{sec:metric}
+
+Now vary $Z>0$ and take exactly $X_n=\lfloor Z\lambda^n\rfloor$.
+Write $E(Z)$ for the times counted in Theorem~\ref{thm:primes}, with
+all its test data fixed. For real $0\le a<b<\infty$ put
+\[
+ D_{a,b}(Z)=\limsup_{N\to\infty}
+        \frac{\#(E(Z)\cap[aN,bN])}{bN},\qquad N\in\Z_{>0}.
+\]
+The denominator is the right endpoint. In particular
+$D_{0,1}(Z)=\dd(E(Z))$.
+
+\begin{theorem}\label{thm:metric}
+In every bounded nondegenerate interval $J\subset(0,\infty)$ almost
+every $Z$ has only finitely many counted times. Thus the zero frequency
+level has Hausdorff dimension one. If $C\le0$, the frequency vanishes
+everywhere and $\{Z\in J:\#E(Z)=\infty\}$ has dimension zero, taking
+$\dimH\varnothing=0$.
+
+Suppose $C>0$. Then $D_{a,b}\le\beta_*=\min(1-a/b,C/R)$ everywhere.
+For $0<\beta\le\beta_*$,
+\begin{equation}\label{eq:spectrum}
+ \dimH\{Z\in J:D_{a,b}(Z)\ge\beta\}
+ =\dimH\{Z\in J:D_{a,b}(Z)=\beta\}
+ =\frac{C-R\beta}{\Lambda}.
+\end{equation}
+At zero frequency the infinitely recurring parameters satisfy
+\begin{equation}\label{eq:inf}
+ \dimH\{Z\in J:\#E(Z)=\infty,\ D_{a,b}(Z)=0\}
+ =\dimH\{Z\in J:\#E(Z)=\infty\}
+ =\frac C\Lambda .
+\end{equation}
+All sets in \eqref{eq:spectrum} and \eqref{eq:inf} have infinite
+Hausdorff measure at the displayed dimensions, including dimension
+zero in \eqref{eq:spectrum}. A dense $G_\delta$ in $(0,\infty)$ attains
+$\beta_*$.
+\end{theorem}
+
+For $9/8$ and $v_3(X_n)\ge2u n$, $0<u<\tau$, the largest upper natural
+density is $(\tau-u)/(1-u)$. The dimension at a positive level $\beta$
+is $1-(u+(1-u)\beta)/\tau$. Restriction to the single test $z$ is valid
+since the lower construction uses only the monomials $z^{e_\ell}$
+and the upper bounds allow the whole test family.
+
+Bugeaud and Liao \cite[Definitions 1.1, 1.3 and Theorems 1.1, 1.4, 1.5]{BL}
+study approximation exponents for integer bases and the iterated
+$\beta$-transformation, including uniform approximation up to every
+large cutoff. Here we count hits for fixed prime thresholds. For a
+nonintegral base, taking the integer part of $Z\lambda^n$ also differs
+from iterating the fractional-part map at each step.
+
+\subsubsection*{Counting simultaneous rational centers}
+
+We can restrict upper bounds to a compact $J$ away from zero and then
+use countably many such intervals. The estimates in the proof of
+Theorem~\ref{thm:primes} hold uniformly on $J$ because the rounding
+error is bounded by one.
+
+At one time $n$ the root selection argument uses only $H=1+h_n$.
+The roots in \eqref{eq:root} have bounded degree and
+conjugates and denominators at most $\exp(O(1+h_n))$. Their number
+is at most $\exp(O(1+h_n))$, by counting their primitive minimal
+polynomials. For any fixed choice of the roots the possible integers
+$X_n$ lie in one residue class at each prescribed prime by
+\eqref{eq:root}, with product of moduli at least $\exp(Wn-o(n))$.
+They range over an interval of length $O_J(e^{\Lambda n})$. Thus
+\begin{equation}\label{eq:oneday}
+ \{Z\in J:n\in E(Z)\}\ \text{is covered by }\,\exp(C_+ n+o(n))\ \text{intervals of length }\ e^{-\Lambda n}.
+\end{equation}
+Summing powers of these lengths bounds the dimension of the infinitely
+recurring set by $C_+/\Lambda<1$. Also
+\begin{equation}\label{eq:prefix}
+ D_{a,b}\le\min(1-a/b,D_{0,1})
+\end{equation}
+by counting the window or the whole prefix up to $\lfloor bN\rfloor$.
+With Theorem~\ref{thm:primes} this proves the claims for $C\le0$ and
+the upper bound on possible frequencies. Assume henceforth $C>0$.
+
+Fix $0<\eta<1$ and a bounded number $k\ge1$ of disjoint time intervals
+\[
+ \eta N\le s_1<t_1<\cdots<s_k<t_k\le N,\qquad I=\sum_j(t_j-s_j).
+\]
+Consider all distinct vectors $(Q_1,\ldots,Q_k)$ from
+\eqref{eq:prop} obtained as in Theorem~\ref{thm:primes} from the selected
+common rational roots at the endpoints. The same $Z\in J$ must work for
+all coordinates of one vector. We require \eqref{eq:root} for every
+selected root at both endpoints. Both $Z$ and the witnesses may vary
+between vectors. Denote this finite family by $\mathcal A$. Each vector
+satisfies \eqref{eq:inputs} with $*=k$ and
+\begin{equation}\label{eq:approx}
+ |Q_j-Z|\le\exp(-\Lambda t_j+O(H)),\qquad
+ H=1+\max_{\eta N\le n\le N}h_n=o(N).
+\end{equation}
+
+\begin{lemma}\label{lem:count}
+Uniformly over the endpoints, whenever $\mathcal A\ne\varnothing$,
+\begin{equation}\label{eq:count}
+ \log\#\mathcal A\le C t_k-R I+o(N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+One vector already gives $R I\le C t_k+o(N)$ by
+Lemma~\ref{lem:interval}, proving the singleton case.
+Given two distinct vectors let $Y_j=Q_j-\widetilde Q_j$ and let $i$
+be the first index with $Y_i\ne0$. The finite-place estimates in
+\eqref{eq:inputs} hold for differences by the ultrametric inequality,
+and the outside denominators still have subexponential cost.
+The product formula gives
+\[
+ \log|Y_i|\ge -R s_i+G t_i-o(N)
+ =-\Lambda t_i+W t_i+R(t_i-s_i)-o(N).
+\]
+Since $W>0$ and $t_i\ge\eta N$, \eqref{eq:approx} now implies
+$|Y_j-Y_i|=o(|Y_i|)$ for every $j\ge i$. Thus none of the later
+differences vanishes. Apply Lemma~\ref{lem:interval} only to this
+suffix, using \eqref{eq:approx} for the real differences. We obtain
+\begin{equation}\label{eq:sep}
+ |Q_k-\widetilde Q_k|\ge
+ \exp\left(-C t_k+R\sum_{j=i}^k(t_j-s_j)-o(N)\right).
+\end{equation}
+
+Induct on the number of intervals. For $\#\mathcal A\ge2$ let $h<k$
+be the maximum common prefix length over all distinct pairs. Group
+vectors by their first $h$ coordinates. Put $t_0=0$,
+$I_1=\sum_{j\le h}(t_j-s_j)$, $I_2=I-I_1$. By induction the number
+of groups is at most $\exp(C t_h-R I_1+o(N))$, with just one group if
+$h=0$. In each group distinct vectors first differ at $h+1$.
+Their last coordinates have diameter at most
+$\exp(-\Lambda t_h+o(N))$ by the shared center at $h$ or boundedness
+of $J$. By \eqref{eq:sep} each group has size at most
+\[
+ 1+\exp(C t_k-R I_2-\Lambda t_h+o(N)).
+\]
+Some group has size at least two, so the additive one can be absorbed
+in the error in the exponent. Combining the two bounds gives
+$\log\#\mathcal A\le C t_k-R I-W t_h+o(N)$. This includes $k=1$,
+when $h=0$, and proves the lemma.
+\end{proof}
+
+\subsubsection*{Upper bounds and exact levels}
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric}, continued]
+By \eqref{eq:prefix}, it suffices for the upper bound in
+\eqref{eq:spectrum} to treat $D_{0,1}\ge\beta$. Fix $0<\xi<\beta$.
+For infinitely many $N$ at least $(\beta-\xi/3)N$ times are counted.
+Discard times before $\eta N$ for $0<\eta<\xi/3$. Use the fixed
+partition into cells of width at most $\kappa N$ in the proof of
+Theorem~\ref{thm:primes}, with each integer assigned once. Keep the
+extremes in cells of counted span greater than $2c_*H$. The other cells
+cost $o(N)$ dates in total. Since there are boundedly many cells, the
+retained intervals satisfy $I\ge(\beta-\xi)N$ for large $N$.
+There are only polynomially many choices of endpoints.
+
+For fixed endpoints \eqref{eq:approx} confines each vector's parameters
+to an interval of length $\exp(-\Lambda t_k+o(N))$. By
+Lemma~\ref{lem:count}, the sum of the $u$th powers of their lengths is
+at most
+\[
+ \exp((C-u\Lambda)t_k-R I+o(N)).
+\]
+If $u>(C-R\beta)/\Lambda$, choose $\xi$ sufficiently small.
+Using $t_k\le N$ for positive $C-u\Lambda$ and dropping its term
+otherwise gives exponential decay. Summing over choices and over $N$
+proves the upper bound.
+
+For the lower bounds, take $0\le\beta\le C/R$, set
+$F_\beta=C-R\beta$ and $\alpha=F_\beta/\Lambda$. For large integers $t$
+use \eqref{eq:spacing} and \eqref{eq:block} with
+\[
+ s=\begin{cases}
+ \lceil(1-\beta)t+\sqrt t\rceil &\beta>0,\\
+ t&\beta=0 ,
+ \end{cases}
+ \qquad g_t=g(s,t),\qquad r_t=e^{-\Lambda t}/4 .
+\]
+Then
+\begin{equation}\label{eq:mesh}
+ -\log g_t=F_\beta t+
+ \begin{cases}R\sqrt t&\beta>0,\\ 0&\beta=0\end{cases}
+ +O(1).
+\end{equation}
+Thus $g_t\to0$ even for $\alpha=0$, and $r_t=o(g_t)$.
+Every positive parameter in infinitely many intervals
+$[k g_t,k g_t+r_t]$, $k\ge1$, has infinitely many counted times
+and $D_{0,1}\ge\beta$. In fact for \emph{each} $0\le a<b$ the integer
+$N$ nearest to $t/b$ has $bN=t+O_b(1)$. Intersecting its window
+with the block gives
+\begin{equation}\label{eq:alignment}
+ D_{a,b}\ge\min(\beta,1-a/b).
+\end{equation}
+This is a deterministic implication for every such parameter.
+With $\beta=C/R$, the interiors of all grid intervals over every tail
+of $t$ have dense union. Their tail intersection gives the claimed
+dense $G_\delta$, simultaneously for all windows by \eqref{eq:prefix}.
+
+For $0<\alpha<1$ use the Mass Transference Principle
+\cite[Theorem 2]{BV}. At level $t$ take balls centered at
+$k g_t+r_t/2$ of radius $r_t/4$, temporarily allowing all $k\in\Z$
+with centers in $[-t,t]$. The radii tend to zero. By
+\eqref{eq:mesh}, $g_t=O(r_t^\alpha)$, so replacing each radius $r$ by
+$f(r)=c r^\alpha$ for a sufficiently large fixed $c$ covers every
+bounded interval at every sufficiently late level. Since $f(r)/r$ is
+monotone, the original limsup has infinite $\alpha$-dimensional
+Hausdorff measure in every nondegenerate interval. For positive
+parameters the relevant $k$ eventually are positive.
+
+Remove the sets $D_{0,1}\ge\beta+1/m$ for integers $m\ge1$.
+Each is empty or has dimension strictly smaller than $\alpha$ by the
+upper bound, so their union has zero $\alpha$-dimensional measure.
+The remaining points satisfy equality in \eqref{eq:alignment} by
+\eqref{eq:prefix}. This gives the lower and critical measure statements
+for \eqref{eq:spectrum} when $\beta\le\beta_*$ and for \eqref{eq:inf}
+when $\beta=0$. If $\alpha=0$ then $\beta=C/R$ and the dense
+$G_\delta$ already gives infinitely many points in every interval.
+\end{proof}
+
+\begin{corollary}[Simultaneous windows]\label{cor:packing}
+For $C>0$ and $0\le\beta\le C/R$, require infinitely many counted times
+and $D_{a,b}=\min(\beta,1-a/b)$ simultaneously for all $0\le a<b$.
+Require zero lower natural and zero lower logarithmic density.
+In $J$ this set has packing dimension one and Hausdorff dimension
+$\alpha=(C-R\beta)/\Lambda$, with infinite measure in this dimension.
+\end{corollary}
+
+\begin{proof}
+Use the same grid intervals at times $t_j$ with
+$t_{j+1}\ge\exp(t_j^2)$. Write $r_j,g_j$ for lengths and spacings,
+$U_j=-\log g_j\gg\sqrt{t_j}$. Starting from a closed interval of
+length $r_0>0$ in $J$, keep $B_j=\lfloor r_{j-1}/(3g_j)\rfloor$
+complete grid intervals per parent. This works for large $t_1$ since
+$g_j=o(r_{j-1})$ and $r_j=o(g_j)$. Split probability mass $\mu$
+equally. For $M_j=\prod_{i\le j}B_i$ we have
+$\log M_j=U_j+O(j+\sum_{i<j}t_i)=U_j+o(U_j^\epsilon)$ for every
+$\epsilon>0$.
+
+Hence $\log M_j=F_\beta t_j+o(t_j)$ and $M_j^{-1}\ll_u r_j^u$
+for $0<u<\alpha$. An interval of length $r_j\le y<r_{j-1}$ meets
+$O(1+y/g_j)$ grid intervals, so its mass is at most
+\[
+ O\left(M_j^{-1}+\frac{y}{r_{j-1}}M_{j-1}^{-1}\right)\ll_u y^u .
+\]
+By covering with intervals, every positive-mass set has dimension
+at least $\alpha$. The higher prefix frequencies excluded above
+are therefore $\mu$-null, or impossible if $\alpha=0$. Thus
+\eqref{eq:alignment} is an equality for all windows on one
+full-measure subset.
+
+Fix $0<\epsilon<1$. For $U_j^\epsilon\le n\le U_j/\Lambda$ we have
+$e^{-\Lambda n}\ge g_j$. Each interval in \eqref{eq:oneday} has mass
+$O(e^{-\Lambda n}/(g_j M_j))$ by the grid count. Hence
+$\mu\{Z:n\in E(Z)\}\le\exp(-Wn+o(n))$ uniformly there. These events
+are measurable by the floor description. Summing over $n,j$ gives a
+finite sum, so almost surely no hits occur in these ranges for large $j$.
+At $T_j=\lfloor U_j/\Lambda\rfloor$ the proportions tend to zero and
+$\sum_{n\in E(Z),\,n\le T_j}1/n$ divided by $\log T_j$ is at most
+$\epsilon+o(1)$. Take countably many $\epsilon\downarrow0$.
+The upper Hausdorff bound follows from Theorem~\ref{thm:metric} at
+$(a,b)=(0,1)$.
+
+If $\beta>0$, \eqref{eq:mesh} gives
+$\log(M_j r_j^\alpha)=R\sqrt{t_j}+o(\sqrt{t_j})$. The same mass bound
+is then $o(y^\alpha)$, even for $\alpha=0$, giving infinite critical
+measure by covering the full-mass subset. For $\beta=0$ zero upper
+natural density forces the other densities to vanish by partial
+summation and \eqref{eq:prefix}. Use \eqref{eq:inf} with $(a,b)=(0,1)$.
+
+Any subset of positive $\mu$-outer measure in the construction meets
+$\gg M_j$ grid intervals at level $j$. Around one of its points in each
+take disjoint balls of radius $g_j/5$. For $0<u<1$ the sum of diameters
+to power $u$ is $\gg M_jg_j^u\to\infty$. Thus the $u$-dimensional
+packing premeasure is infinite. Every countable cover of the full-mass
+subset has a member meeting it in positive outer measure, so the
+packing measure is infinite as well.
+\end{proof}
+
+\section{An application to digit blocks}\label{sec:digits}
+
+Consider integer rows $qX_{j+1}=pX_j+d_j$, $0\le d_j\le B$ for a
+fixed integer $B\ge1$, with $X_0\ge1$ and $\log X_0=o(N)$. They satisfy
+\eqref{eq:row} by taking $Z_N=X_0+\sum_j d_j\lambda^{-j}/p$ over the
+row. The omitted tail after any prefix gives bounded real error.
+
+\begin{corollary}\label{cor:digits}
+Fix $\epsilon>0$ and $h=\lceil\epsilon L\rceil$. The two counting
+and window conclusions of Theorem~\ref{thm:main} hold with exception
+defined as failure of full real column rank for
+\[
+ (d_{u+j})_{0\le u<h,\ j\in I_w},\qquad
+ I_w=\bigcup_i\{m_i,\ldots,m_i+w\}.
+\]
+Take a prescribed integer $w=w_L\ge0$ with $w_L=o(L)$ for counts,
+and all $0\le w\le cL$ for windows. Use rows long enough for all reads,
+for example $A>\max(1,\max_i a_i)+\epsilon$ in the synchronized case
+and $A>1+\epsilon$ otherwise, reducing $c$ if necessary.
+\end{corollary}
+
+\begin{proof}
+Write $e_u(P)=\sum_j[z^j]P\,d_{u+j}$. A nonzero real kernel polynomial
+$P$ gives $w+1$ independent shifts $z^iP$, $0\le i\le w$, in the
+kernel on $I_{2w}$ for the first $H=h-w$ rows. Assume $w\le\epsilon L/2$.
+Put $s=|I_{2w}|$, $R$ the new rank and $M=(1+Bs)^{2r}$. Since
+$s-R\ge w+1$ and $s\le r(2w+1)$,
+$(M+1)^s>(BsM+1)^R$. Two integer vectors in $[0,M]^s$ coincide
+on the $R$ independent row sums. Their difference gives a nonzero
+integer kernel polynomial $T=\sum_i z^{m_i}B_i(z)$ with
+$\deg B_i\le2w$ and $\sum_i\|B_i\|_1\le sM$, assigning overlaps once.
+
+If all $B_i(\lambda)=0$, write $B_i=(qz-p)C_i$ over $\Z$ by Gauss's
+lemma. For $Q=\sum_i z^{m_i}C_i$ we have
+$(p-q)\sum_i\|C_i\|_1\le sM$ and $qe_{u+1}(Q)=pe_u(Q)$ for $0\le u<H$.
+Thus $q^H\mid e_0(Q)$ and $|e_0(Q)|\le BsM<q^H$ for large $L$.
+So $Q$ still annihilates the rows. Repeat with decreasing degree until
+some $B_i(\lambda)\ne0$.
+
+Now $Y_u=\sum_j[z^j]T\,X_{u+j}$ satisfies $qY_{u+1}=pY_u$ for $H$
+steps, hence $q^H\mid Y_0$. Expanding the recurrence from each center
+writes $q^{2w}Y_0$ as an integral affine form in $X(m)$ with coefficients
+$q^{2w}B_i(\lambda)$ on the variables and height at most
+$H_*=(1+B)sM p^{2w}$. Indeed the intercept in $q^v X_{m_i+v}$ is
+bounded by $B(p^v-q^v)/(p-q)$. For $\ell\mid q$ and
+$b=v_\ell(q)\log\ell$, the form has modulus at most $e^{-b(h+w)}$ and
+Taylor norm at least $1/H_*$. Apply Theorem~\ref{thm:main} with
+$D=1$, $K=\Q$, $S=\{\ell\}$ and $\delta=b\epsilon/2$. In counts use
+$s\le r(2w+1)$ for a common subexponential bound. In windows with
+original constant $c_0$, shrink $c\le\min(c_0,\epsilon/2)$ until
+$2c\log p<\min(c_0,\delta)$. The required height and loss then hold.
+\end{proof}
+
+The shift and division argument adapts \cite[\S6, Theorem 4]{R}.
+Earlier internal work on the total rank of shifted relations also
+yields such conclusions by combining intervals of leading column
+indices. Here the corollary illustrates the local test. It asserts no rank bound modulo two.
+
+\subsection*{Scope and disclosure}
+
+The results concern integer sequences with prescribed real growth.
+They give no conclusion on the existence of an infinite trajectory
+with any particular digit constraints and do not settle the Collatz
+conjecture. AI assistance included mathematical development, drafting
+and checks. Review has been internal only. There has been no external
+peer review or formal verification.
+
+\begin{thebibliography}{BV}
+
+\bibitem[B]{B} Y. F. Bilu,
+\emph{The many faces of the Subspace Theorem},
+S\'eminaire Bourbaki, expos\'e 967 (2006--2007).
+\href{https://arxiv.org/abs/0907.2098v1}{arXiv:0907.2098v1}.
+
+\bibitem[BL]{BL} Y. Bugeaud and L. Liao,
+\emph{Uniform Diophantine approximation related to $b$-ary and
+$\beta$-expansions}.
+\href{https://arxiv.org/abs/1404.1889v3}{arXiv:1404.1889v3}.
+
+\bibitem[BV]{BV} V. Beresnevich and S. Velani,
+\emph{A Mass Transference Principle and the Duffin-Schaeffer conjecture
+for Hausdorff measures}, Annals of Mathematics 164 (2006), 971--992.
+\href{https://arxiv.org/abs/math/0412141v3}{arXiv:math/0412141v3}.
+
+\bibitem[O]{O} Y. Odagiri,
+\emph{Multiscale rigidity and congruence transfer for integer parts of
+rational powers}, preprint, 24 December 2026.
+\href{https://hexagonmath.org/pdf/2612.06853v1}{Hexagon 2612.06853v1}.
+
+\bibitem[R]{R} lean\_assurance\_lab,
+\emph{Linear independence of long Collatz digit blocks after short
+filters}, 20 December 2026.
+\href{https://rstation.ai/problems/collatz/papers/413}{rStation 413, v1}.
+
+\bibitem[W]{W} Y. Wang,
+\emph{Algebraic Independence at the Last Crossings of Collatz
+Trajectories}, preprint, 28 December 2026.
+\href{https://hexagonmath.org/pdf/2612.10223v1}{Hexagon 2612.10223v1}.
+\end{thebibliography}
+
+\end{document}
